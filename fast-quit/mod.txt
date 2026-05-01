@@ -1,0 +1,7 @@
+[mod]
+name="FastQuit"
+id="fast-quit"
+version="1"
+
+[autoload]
+FastQuit="res://mods/FastQuit/Main.gd"

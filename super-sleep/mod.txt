@@ -1,0 +1,7 @@
+[mod]
+name="SuperSleep"
+id="super-sleep"
+version="1"
+
+[autoload]
+SuperSleep="res://mods/SuperSleep/Main.gd"
