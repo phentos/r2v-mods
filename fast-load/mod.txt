@@ -1,0 +1,7 @@
+[mod]
+name="FastLoad"
+id="fast-load"
+version="1"
+
+[autoload]
+FastLoad="res://mods/FastLoad/Main.gd"
