@@ -15,11 +15,39 @@ func _on_lib_ready():
 	_lib = Engine.get_meta("RTVModLib")
 	_lib.hook("loader-loadscene", _loader_LoadScene)
 	_lib.hook("loader-loadscenerandom", _loader_LoadSceneRandom)
+	_lib.hook("compiler-_ready", _compiler_ready)
+	_lib.hook("compiler-_physics_process", _compiler_physics_process)
+
+func _compiler_ready():
+	_lib._caller.shaderCache = _lib._caller.cache.instantiate()
+	_lib._caller.camera.add_child(_lib._caller.shaderCache)
+	_lib._caller.shaderCache.transform.origin.z -= 2.0
+
+	_lib._caller.gameData.isCaching = false
+	_lib._caller.camera.global_position = Vector3(0, 2, 0)
+	_lib._caller.camera.global_rotation = Vector3.ZERO
+
+
+	_lib._caller.camera.remove_child(_lib._caller.shaderCache)
+	_lib._caller.shaderCache.HideDecals()
+	_lib._caller.shaderCache.queue_free()
+
 	
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+	_lib._caller.Spawn()
+
+func _compiler_physics_process(delta):
+	pass
+
+
+
+
 func _loader_LoadScene(scene):
 	_lib.skip_super()
 
-	_lib._caller.FadeInLoading()
+
 	_lib._caller.gameData.freeze = true
 
 
@@ -116,3 +144,4 @@ func _loader_LoadSceneRandom():
 
 	
 	get_tree().change_scene_to_file(_lib._caller.scenePath)
+
